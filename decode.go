@@ -148,8 +148,7 @@ func (d *decoder) configured(t reflect.Type, prefix string, seen []reflect.Type)
 	}
 	seen = append(seen, t)
 
-	for i := range t.NumField() {
-		sf := t.Field(i)
+	for sf := range t.Fields() {
 		if !sf.IsExported() && !promotesSettableFields(sf) {
 			continue
 		}

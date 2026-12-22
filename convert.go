@@ -22,7 +22,7 @@ func setValue(fv reflect.Value, raw, sep string) error {
 	// A type that parses itself wins, which is what makes Secret, time.Time and
 	// any user type work without a special case.
 	if fv.CanAddr() {
-		if u, ok := fv.Addr().Interface().(encoding.TextUnmarshaler); ok {
+		if u, ok := reflect.TypeAssert[encoding.TextUnmarshaler](fv.Addr()); ok {
 			if err := u.UnmarshalText([]byte(raw)); err != nil {
 				return fmt.Errorf("must be a valid %s: %w", fv.Type(), err)
 			}

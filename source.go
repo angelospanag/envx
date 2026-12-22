@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"os"
 	"path/filepath"
 	"strings"
@@ -70,9 +71,7 @@ func (s valuesSource) Name() string { return s.name }
 
 func (s valuesSource) Values() (map[string]string, error) {
 	out := make(map[string]string, len(s.m))
-	for k, v := range s.m {
-		out[k] = v
-	}
+	maps.Copy(out, s.m)
 	return out, nil
 }
 
